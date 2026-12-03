@@ -45,10 +45,9 @@ export function priceMarkup(gig) {
       .filter(p => !isNaN(p) && p > 0);
     if (prices.length > 0) {
       const low = Math.min(...prices);
-      const prefix = prices.length > 1 ? 'From' : 'Tickets';
       return `
         <div class="price">
-          <span class="price__prefix">${prefix}</span>
+          <span class="price__prefix">Tickets from</span>
           <span class="price__value">R${low}</span>
         </div>`;
     }

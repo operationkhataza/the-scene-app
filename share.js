@@ -47,8 +47,7 @@ function priceSentence(gig) {
     .map(t => parseFloat(t.price))
     .filter(p => !isNaN(p) && p > 0);
   if (!prices.length) return '';
-  const low = Math.min(...prices);
-  return prices.length > 1 ? `Tickets start at R${low}.` : `Tickets are R${low}.`;
+  return `Tickets from R${Math.min(...prices)}.`;
 }
 
 /* → { url, text } for a card, or null when there's no event page to link
